@@ -4,7 +4,7 @@ Atlas, scripts and data for **Where the answer is read: a causal atlas of
 Qwen3-0.6B, and what it does and does not buy** (Max Shotbolt, University of
 Miami).
 
-The paper itself is not stored here. This repository holds only what is needed to
+This repository holds what is needed to
 check its numbers: the SQLite atlas, one script per experiment, and the benchmark
 slices those scripts read.
 

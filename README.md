@@ -7,9 +7,6 @@ and what it does and does not buy** (Max Shotbolt, University of Miami).
 
 | path | what it is |
 |---|---|
-| `docs/PAPER_CONNECTOME_2026.md` | the paper source of truth (markdown) |
-| `docs/paper1/main.pdf` | the built paper, 17 pages |
-| `docs/paper1/main.tex` | generated LaTeX (from the markdown, not hand-edited) |
 | `docs/paper1/figs/` | the two figures and the manifest of the values they plot |
 | `results/connectome/qwen3-0.6b.db` | the SQLite atlas, 214 tables, one per claim |
 | `harness/cx_*.py` | the scripts that produce every number in the paper |

@@ -1,38 +1,3 @@
-"""Level 13: three training-free surgeries on the late knobs and removability map.
-
-Part 8-9 asked gradient descent to move a static attribution map and lost to random
-controls. These three experiments never train: each edits a mechanism the atlas
-already claims is causally localized, and each has an exact norm-matched control,
-so the answer is a mechanistic yes/no rather than a frontier row.
-
-  dial     the 2-knob memory-vs-context dial. On a parametric-vs-context conflict
-           ("The Eiffel Tower is in Rome. Where is the Eiffel Tower?") the two
-           competitors are exactly the two heads Part 7 separated: L26H0 carries
-           `factual` (+4.32 at x4, L25H5 flat there) and L25H5 carries `override`
-           (+1.40). Grid: L26H0 x{1,.5,.25,0} against L25H5 x{1,1.5,2}. Probe
-           metric is log p(context value) - log p(pretrained value), so positive =
-           trusts context. Controls are norm-matched late head pairs at the same
-           corners, plus wiki perplexity for every cell.
-  dialctrl the control grid for `dial` (same corners, random late heads).
-  rank1    rank-1 surgery *inside* L25H5's write. x4 on the whole head helps
-           override/dup_suppress and costs induction -2.16; if those live on
-           different directions of the same 128-input-channel write, scaling only
-           the mean override direction (orthogonalized against the induction
-           direction) should keep the gain and spare induction. If cos(u_ov,u_ind)
-           is ~1 the head is one axis and the split is impossible.
-  prune    the removability map at scale. Part 9's worst-case-ablation ranking
-           picked 8 heads that cost +1.45 % ppl to delete, inside the random band.
-           Here the same ranking deletes 32 / 64 / 96 heads against random draws
-           and magnitude (L2) pruning. If the map is a real compression lever the
-           gap should widen with n; if it does not, 8 heads was noise.
-
-All edits are forward hooks; base weights are never written. No gradients.
-
-Tables: surg0_run(stage, arm, config, ppl, probe, probe_acc), surg0_fam(...)
-
-python harness/cx_surg0.py --stages dial,dialctrl,rank1,prune
-"""
-
 from __future__ import annotations
 
 import math

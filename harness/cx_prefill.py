@@ -1,26 +1,3 @@
-"""Part 20: query-only gating -- is the RAG gain usable without touching the document cache?
-
-The 147,712-parameter `ladder3` router (tap L6-L9, gate L10-L17) took held-out
-retrieval-with-conflict from 64/150 to 150/150 gating every prompt token.  A
-deployment that reuses a document's KV cache cannot gate document tokens: any
-gain there changes that document's K/V, so the cache is only valid for the gains
-that wrote it.  That is the LoRA problem (W_Q/W_K/W_V changed for every document
-token -> full recompute per adapter).
-
-Query-only gating applies g = 1.0 on every document position and g(x) only on the
-last N prompt tokens.  At g = 1 the write hook adds exactly zero (`(w*1 - w) @ W`
-is a zero matmul), so document hidden states, K/V and logits are bit-identical to
-the frozen model -- the document cache is shareable across all queries.
-
-Three measurements, no retraining, one checkpoint:
-
-  acc    held-out RAG (150) for N = all, 32, 16, 8, 4, 1, and base
-  exact  max |base - query-only| on document logits and on cached K/V, per layer
-  span   how many prompt tokens the question actually occupies
-
-python harness/cx_prefill.py
-"""
-
 from __future__ import annotations
 
 import sqlite3

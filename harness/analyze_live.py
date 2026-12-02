@@ -1,11 +1,3 @@
-"""Paired stats for Part 19's live decode: every arm against the frozen model.
-
-Reads the logs/cx_live_{arm}_{task}_s0.json files written by cx_live.py, so it
-measures exactly the runs that were printed, not a re-run.
-
-python harness/analyze_live.py
-"""
-
 from __future__ import annotations
 
 import json

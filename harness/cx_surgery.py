@@ -1,19 +1,3 @@
-"""Level 4: causally verified brain surgery on the mapped atlas.
-
-Knockout: zero a mapped circuit (copy heads, sink heads, previous-token heads,
-a neuron set) and measure (a) perplexity change on a Wikipedia slice and
-(b) the task metric change.  Every edit is compared against a random control
-whose heads are matched to the edit's heads by mean |activation| (log-norm
-within 0.1), so the control has the same activation scale.
-
-Repair: the override prompts sit at the decision boundary (metric ~0 to +1).
-Heads with negative DLA at the answer position are pushing the stale/foil
-answer.  Zero those (and optionally double the positive ones) and see whether
-the metric moves without any gradient step.  Nothing is trained.
-
-python harness/cx_surgery.py
-"""
-
 from __future__ import annotations
 
 import sqlite3

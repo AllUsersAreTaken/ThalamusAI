@@ -1,19 +1,3 @@
-"""Level 8a: the L0 -> value-token bridge, by path patching.
-
-Setup (43 override prompts that contain the literal cue token):
-  base        "… Monday. Correction: … Friday."   metric +2.58
-  corrupt     cue position after L0 replaced by the "Also" version (metric -1.55)
-  restore     in the corrupted run, put back one head's output at the VALUE token
-              position from the base run.  If the metric recovers, that head is a
-              channel through which the L0 tag reaches the value token.
-
-Also computed: attention from the value token to the cue token per (layer, head) in
-the base vs "Also" prompt (correlational support), and the per-layer ceiling of
-restoring all 16 heads at the value position.
-
-python harness/cx_pathpatch.py
-"""
-
 from __future__ import annotations
 
 import sqlite3

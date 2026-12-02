@@ -1,23 +1,4 @@
 #!/usr/bin/env python
-"""Paper 1's two figures, read out of the atlas database.
-
-Every plotted number is read from `results/connectome/qwen3-0.6b.db` and then
-compared against the number the paper's body text quotes.  If a value differs the
-script prints both and exits non-zero instead of plotting either: the figures are
-evidence, not decoration.  A body row whose arm is not stored in the atlas at all
-is reported as a gap (and listed in the JSON), never filled in from the prose.
-
-  python harness/cx_paper_figs.py                # check, then write the PDFs
-  python harness/cx_paper_figs.py --print-only   # check only, write nothing
-
-Tables used:
-  thal_run_400  arm, ppl, rag_acc            -- the §8.2 config (Part 11's router)
-  thal2_run     arm, seed, ppl, rag_acc      -- the §8.3 ladder rungs 1-3, Stage 2
-  thal2_attn    arm, layer, up, st, d_*, p    -- the §8.4 attention shift
-  cart_sweep    arm, n, acc, kv_d            -- the §11.3 cartridge vs a LoRA
-  spanq         arm, cfg, n, acc             -- §11.3 "whole document gated"
-  cart          arm, memo, doc_kv_d           -- the §11.3 per-memo ledger
-"""
 import argparse
 import json
 import math

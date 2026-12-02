@@ -1,13 +1,3 @@
-"""Build the wide diagnostic suite: 50 target/foil pairs per task.
-
-Every pair is checked at build time: the target and foil must each be exactly one
-token and must differ.  The override task also carries a `clean` prompt (new
-fact only) and a `stale` prompt (old fact only) that share the same question
-suffix, so the final position is aligned for counterfactual patching.
-
-Deterministic: same seed -> same suite.
-"""
-
 from __future__ import annotations
 
 import itertools

@@ -1,12 +1,3 @@
-"""Shared plumbing for the Qwen3-0.6B connectome atlas.
-
-Everything is measured on the frozen public checkpoint. Nothing is trained.
-One sqlite file (results/connectome/qwen3-0.6b.db) holds every level, so a
-single query can join weights-space, head-level and neuron-level evidence.
-
-Hardware: one RTX 4060 8 GB. Numbers here are specific to this machine.
-"""
-
 from __future__ import annotations
 
 import json

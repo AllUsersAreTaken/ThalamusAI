@@ -1,32 +1,3 @@
-"""Paper 2, Frontier 1: a query-only gate on MLP neurons, not attention heads.
-
-Paper 1's 147,712-parameter router scales each gated head's `o_proj` write by
-exp(a) on the question span. This arm keeps the tap (L6-L9), the width (128),
-the mask (last 16 prompt tokens), the objective and the parameter budget, and
-moves the gate to the other half of the block: 16 SwiGLU neurons in each of
-L20-L27 are scaled by exp(a) inside `down_proj`'s input, i.e. exactly
-
-    W_down[:, S] . (g - 1) * a[S]
-
-a rank-16 subspace of the 1024-d residual per site, 128 scalars in total.
-
-Neuron selection is fixed before training and logged: the 16 neurons per layer
-with the largest mean |DLA| over the 13-prompt diagnostic suite
-(`cx_common.PROMPTS`), computed once on the frozen checkpoint with the exact
-attribution in `cx_neurons.direct` (the final RMSNorm is scale-invariant, so
-`(w . g)/rms * W_down[:, n] * a_n` is the neuron's exact logit share). The
-`neuron_task` table cannot supply this: it stores each task's global top 200,
-which leaves as few as 11 rows in L22.
-
-Zero-initialised output means g = 1 exactly at step 0, so the arm is an exact
-identity before training; `--smoke` asserts that and re-checks the serving
-property for this arm shape (gains on the query span leave the document K/V
-bit-identical).
-
-python harness/cx_mlp_gate.py --smoke
-python harness/cx_ground.py --arm mlp16 --multi --steps 400 --mix b
-"""
-
 from __future__ import annotations
 
 import torch

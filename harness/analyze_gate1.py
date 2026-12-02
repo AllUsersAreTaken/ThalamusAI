@@ -1,20 +1,3 @@
-"""Part 19c: is the live-decode loop collapse gain feedback or the weights?
-
-Compares the same greedy 16-token decodes under three gate modes on the saved
-`late` checkpoint (no retraining, no new weights):
-
-  live    g recomputed from every produced token       (Part 19: loops 64%/76%)
-  first   g on the prompt + token 0, then g = 1.0      (the diagnostic)
-  off     g = 1.0 everywhere                           (identity control)
-
-`off` must reproduce the frozen model token for token; that is the check that
-the manipulation is really identity.  `first` keeps the gated prompt and the
-gated first token, so any loop it keeps cannot come from gain feedback on the
-tokens it produced afterwards.
-
-python harness/analyze_gate1.py
-"""
-
 from __future__ import annotations
 
 import json

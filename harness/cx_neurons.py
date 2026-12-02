@@ -1,18 +1,3 @@
-"""Level 3: the 86,016-neuron SwiGLU map with exact causal verification.
-
-Ranking is exact and costs one forward pass per task, not 86,016 ablations:
-the final RMSNorm is scale-invariant, so with u = (w . g) / rms(x_final) the
-write of neuron n in layer l contributes (u . W_down[:,n]) * a_n exactly.
-That is direct logit attribution, not a gradient approximation.
-
-Verification is exact causal: zero one neuron's activation and re-run, for the
-top 200 neurons of each task, plus a uniform random 200 for the control.
-
-Dead-capacity map: mean |activation| per neuron over a Wikipedia slice.
-
-python harness/cx_neurons.py [--top 200] [--ctrl 200]
-"""
-
 from __future__ import annotations
 
 import time

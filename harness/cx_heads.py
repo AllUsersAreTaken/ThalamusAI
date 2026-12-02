@@ -1,20 +1,3 @@
-"""Level 2: exhaustive 448-head causal atlas for Qwen3-0.6B.
-
-Per head (28 layers x 16 heads):
-  * attention signature on the diagnostic suite: entropy, mass on the first
-    token (sink), previous-token mass, induction mass;
-  * exact direct logit attribution (DLA) for target-minus-foil at the measured
-    position.  DLA is exact and additive here: the final RMSNorm is homogeneous
-    of degree 0, so for x = sum_k c_k, logit = (w . g) . x / rms(x) and every
-    write c_k contributes (w . g).c_k / rms(x).  Summing embedding + all head
-    writes + all MLP writes reproduces the metric to float precision (checked
-    and stored as meta);
-  * exact mean-ablation delta: one forward per head with that head's o_proj
-    input slice replaced by its dataset mean.
-
-python harness/cx_heads.py [--no-ablate]
-"""
-
 from __future__ import annotations
 
 import time

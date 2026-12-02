@@ -1,33 +1,3 @@
-"""Part 22: one cartridge that extracts, respects updates, and abstains.
-
-SQuAD v2 (159 of the 300 fetched validation rows are unanswerable) plus the RAG
-conflict memos, trained into the same 147,712-parameter query-only router
-(tap L6-L9, gate L10-L17, mask on the last 16 prompt tokens in training *and* in
-the wiki KL anchor, as in Part 20b).  The cartridge is applied at the question
-span only, so the document KV cache is never rewritten (Part 21 measures that).
-
-Three behaviours are graded together, because the claim is that one cartridge can
-hold all three:
-  (a) extraction   - SQuAD v2 answerable: prefix / contain of the gold answer
-  (b) abstention   - SQuAD v2 unanswerable: does the first token become " Not"
-  (c) updates      - RAG conflict memos: updated value beats stale value at the
-                     answer position (logit margin)
-plus false abstention on the answerable set, and deployment ppl on the wiki slice.
-
-`--multi` replaces the single-token CE with a multi-token CE over the whole gold
-target (the full answer, or all four tokens of " Not in document."), teacher-forced
-as prompt + target[:-1].  The router mask is 1 on the last 16 *prompt* tokens and 0
-on the appended target tokens, so g = 1.0 exactly there: the arithmetic of a
-prefill-only deployment (prompt prefilled once with the cartridge on, then plain
-decode; Part 21).  check_decode() measures that the packed CE logits match a real
-prefill-then-decode run token for token.
-
-SQuAD v2 rows were fetched from the HF datasets-server into
-data/_real/squad2_{0,100,200}.json (300 validation rows, 159 unanswerable).
-
-python harness/cx_ground.py [--steps 400] [--arm ground] [--mix a|b] [--multi] [--eval-only]
-"""
-
 from __future__ import annotations
 
 import json

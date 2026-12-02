@@ -1,31 +1,3 @@
-"""Multi-skill thalamus: one L6-L9 -> L10-L17 router (147,712 params) trained
-jointly on two different failure modes of frozen Qwen3-0.6B.
-
-Skills that can be trained as next-token / answer-string CE in this harness:
-
-  rag    conflict-supersession memos, 150 train / 150 held out, 1-token answer
-  carry  a + b >= 10, 27 train / 18 held-out pairs, 2-token answer (CE over both)
-
-Skills named in the request but NOT included, with reasons:
-  codevar  the 12-family codevar task is a minimal-pair logit gap after
-           "print(x)"; the target digit is not the model's next token, so it is
-           not a trainable next-token objective. Training it would mean
-           inventing a different task.
-  source-monitored conflict  Part 10's task has no builder in this harness.
-
-Arms (all tap L6-L9, gate L10-L17, width 128):
-  multi   800 steps, alternating rag/carry (400 each)
-  carry   400 steps, carry only          -- single-skill control for carry
-  ladder3 the existing 400-step rag-only arm, read from thal2_ladder3_0.pt
-
-Losses: CE on answer tokens + KL to the frozen model on a 128-token wiki slice
-(same weights as cx_thal2) + L2 on the gains.
-
-Tables: multi (arm, skill, n, acc, metric, ppl)
-
-python harness/cx_multi.py [--train multi|carry] [--steps N]
-"""
-
 from __future__ import annotations
 
 import random

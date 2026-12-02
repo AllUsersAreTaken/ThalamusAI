@@ -1,17 +1,4 @@
 #!/usr/bin/env bash
-# Full real-benchmark sweep for the multi-task thalamus (the overnight run).
-#
-#   4 arms  x  3 seeds  x  2400 steps, tasks alternating every step (800 each)
-#   ~7 min per run on this 4060 -> about 80 min total.
-#
-# Run from the repo root:   bash scripts/run_cx_real_sweep.sh
-# Progress:  tail -f logs/cx_real_sweep.log
-# Summary:   sqlite3 results/connectome/qwen3-0.6b.db \
-#              "select arm,seed,task,em,ppl from real where split='eval' order by arm,seed,task;"
-#
-# Everything is measured on this one machine. Do not compare these numbers to
-# any other GPU.
-
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p logs

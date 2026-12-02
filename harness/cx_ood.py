@@ -1,27 +1,3 @@
-"""Out-of-distribution test for the L10-L17 thalamus vs the Part 11 LoRA.
-
-Both arms were trained (and scored ~0.98-1.00) on the memo format of cx_rag:
-'[doc N] Project memo, DATE. The TOPIC is VALUE.' This script asks whether
-either one transfers to update formats it has never seen, with the same task
-and the same single-token answer:
-
-  chat     speaker turns, the update arrives as a later message
-  diff     unified-diff lines (- stale / + updated)
-  revise   a draft sentence and a final-revision sentence
-  long     the memo format plus ~500 tokens of unrelated facility notes
-
-Every item keeps a single-token updated value (target) and stale value (foil),
-so the base/arm logit gap is directly comparable to the 150 held-out memos.
-
-Arms: base, ladder3 (tap L6-L9, gate L10-L17, 128 heads, 147,712 params) and
-lora (Part 11 rank-3 q_proj LoRA L20-L27, 73,728 params, 1600 steps -- half the
-parameters and 4x the steps of ladder3, so the comparison is conservative).
-
-Tables: ood (arm, format, n, acc, metric)
-
-python harness/cx_ood.py
-"""
-
 from __future__ import annotations
 
 import random

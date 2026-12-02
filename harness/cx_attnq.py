@@ -1,27 +1,3 @@
-"""Part 20c: where does the 9-item residue live? Late attention under query-only gating.
-
-Part 20b: `ladder3q` (trained with the mask on) scores 139/150 on held-out conflict
-memos when only the last 16 prompt tokens are gated, and 148/150 when every prompt
-token is gated.  Under query-only gating every document position runs at g = 1, so its
-K/V in L10-L17 is bit-identical to the frozen model: the 139 solved items can only be
-steered from the question side.  The 9-item residue is where something else is needed.
-
-This re-runs Part 13's readout on that router, split by outcome:
-
-  attn   at the answer position, mean over heads, summed over every position holding
-         the updated value (target) and the stale value (foil), layers 19-26, for
-         three forwards of the same items: base, query-only (last 16 gated), full
-         gating.  `up - st` is the stale-vs-updated readout: positive means attention
-         prefers the correction.
-
-  split  A = solved by query-only (139), B = solved only by full gating (the residue),
-         C = solved only by query-only (if any).  Between-group differences are
-         descriptive (the group is defined by the outcome); the paired full-vs-query
-         delta on the same item is the cleaner cell.
-
-python harness/cx_attnq.py
-"""
-
 from __future__ import annotations
 
 import sqlite3

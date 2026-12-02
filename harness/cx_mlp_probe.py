@@ -1,31 +1,3 @@
-"""Paper-2 feasibility probe: the MLP half of the block, measured, not assumed.
-
-Parts 13-22 trained only attention-side control surfaces (head scalars applied
-in `o_proj`). Every claim about the other half -- 86,016 SwiGLU neurons -- has
-been an architectural assertion, including the one that matters for the
-serving demo: that a query-only MLP intervention is prefix-KV-safe. This script
-converts that into a measurement and does the arithmetic that decides whether
-the follow-on is affordable.
-
-Three things, no training:
-
-  1. geometry   exact parameter shares read off the loaded checkpoint: the four
-                attention matrices vs the three SwiGLU matrices per block, and
-                the neuron count derived from the weights, not from the docs.
-  2. kv safety  apply a NONZERO intervention to every MLP write in L18-L27 on
-                the query span only, then compare document K/V against the clean
-                run. The complementary mask (intervention on the document span)
-                runs as a positive control, so a hook that silently does nothing
-                cannot pass the test. Two intervention kinds: a multiplicative
-                neuron gain (the router's own shape, exp(a)) and an additive
-                low-rank-ish shift (the "dynamic MLP bias" shape).
-  3. budget     how many neuron scalars a router costs at the Part 21/22 size,
-                against the 288 head scalars the same budget bought in Part 20.
-
-Run:
-  cd harness && PYTHONPATH=. ../.venv/Scripts/python.exe -u cx_mlp_probe.py
-"""
-
 from __future__ import annotations
 
 import time

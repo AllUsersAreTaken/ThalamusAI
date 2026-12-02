@@ -1,36 +1,3 @@
-"""Level 16: Stage 2 of the dynamic fMRI -- key-tapped, length-controlled.
-
-Three changes from Part 11, all forced by Part 12:
-
-  tap     L6-L9 instead of L18-L20. Part 12 found every measured key peaks in
-          L4-L9 (ioi/negation L4, factual/prev_token L6, arithmetic L7,
-          override L9) and nothing peaks at L10-L11.
-  gate    L10-L27 = 18 layers x 16 heads = 288 heads instead of 128.
-  width   the bottle neck is 128, not 64: Part 12 showed the key is rank-128
-          causally sufficient, and k=64 already loses ~0.10 held out.
-          1024 -> 128 -> 288 = 168,352 parameters.
-  length  every prompt is exactly 128 tokens, made by prepending neutral
-          natural-text framing. No pad tokens, so the router cannot count pads;
-          log(length) is constant by construction.
-
-Everything else is Part 11's discipline: zero-init output (g = 1 exactly at
-step 0), frozen checkpoint, mixed objective (RAG + induction/IOI/factual halves
-+ wiki KL anchor on a slice disjoint from the perplexity slice), L2 on log-gains,
-and a 288-scalar static control trained on the same data order.
-
-Stages
-  smoke   identity, parameter count, length assertion, base held-out accuracy
-  train   --arm thalamus|static --seed 0 --steps 400   (resumable)
-  eval    held-out accuracy/metric per arm, plus wiki ppl
-  gains   answer-position gain vectors + per-prompt content length, saved npz
-  state   spectrum, family R2, silhouette, named-head gains
-
-Tables: thal2_run, thal2_fam, thal2_step, thal2_state
-
-python harness/cx_thal2.py --stage smoke
-python harness/cx_thal2.py --stage train --arm thalamus --steps 400
-"""
-
 from __future__ import annotations
 
 import random

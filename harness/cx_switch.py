@@ -1,28 +1,3 @@
-"""Part 19: two exclusive band routers with one 2-way switch per prompt.
-
-Why.  Part 18's `full` arm (gate L10-L27, 288 heads) put both proven specialists
-online at once and paid +15.9 % perplexity for +0.6 pt SQuAD, i.e. the two band
-edits compounded instead of composing.  This arm keeps both bands' capacity but
-never runs them together:
-
-  mid router    L10-L17, 128 log-gains   (conflict / addressing, Part 17)
-  late router   L20-L27, 128 log-gains   (knowledge / readout, Part 18)
-  switch        one scalar s(prompt) -> beta = sigmoid(s); the live band's
-                log-gain is multiplied by 1, the dead band's by 0, so
-                exp(0) = 1 exactly: the dead band is the frozen model.
-
-Training samples the switch from Bernoulli(beta) and pushes the gradient through
-the sample (straight-through); eval thresholds at 0.5, so exactly one band is
-ever non-identity.  `freeze_beta` pins the decision taken on the prompt for the
-whole decode, so token-by-token gating cannot flicker between bands.
-
-The switch reads the causal running mean of the tap features (position t sees
-only <= t), so it is available during generation; at the last prompt token it
-equals the prompt mean.  Nothing here is trained on the eval half.
-
-python harness/cx_switch.py --stage smoke
-"""
-
 from __future__ import annotations
 
 import torch

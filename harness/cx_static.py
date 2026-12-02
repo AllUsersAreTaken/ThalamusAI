@@ -1,23 +1,3 @@
-"""Level 1: static weight-space connectome of Qwen3-0.6B (frozen weights only).
-
-Three products, no forward passes:
-  1. OV copy/suppress circuits per head: W_OV = W_O[:,h] W_V[kvh] pushed through
-     the tied unembedding E.  For a sample of source tokens, does the head move
-     that token's own logit up (copy) or down (anti-copy), and where does the
-     token rank in the promoted distribution?
-  2. Head-to-head composition: ||W_Q^(l2,h2) W_OV^(l1,h1)||_F for all 448x448
-     pairs, and the same for W_K.  Raw norms plus a scale-free ratio.
-  3. Every SwiGLU column of W_down projected through E -> top-5 promoted and
-     top-5 suppressed tokens for all 86,016 neurons.
-
-Caveats recorded in the db: (a) raw W_down columns ignore the gate/up factor and
-any RMSNorm scale, so they are directions, not realised writes; (b) Qwen3 has
-q_norm/k_norm, so composition norms are pre-norm and therefore approximate;
-(c) OV analysis ignores the input-dependent attention weight.
-
-python harness/cx_static.py [--skip-neurons] [--skip-comp] [--sample 256]
-"""
-
 from __future__ import annotations
 
 import json

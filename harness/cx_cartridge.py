@@ -1,31 +1,3 @@
-"""Part 21: zero-invalidation cartridge serving.
-
-One document is prefilled once and its KV cache is locked.  Three query-side
-cartridges are then swapped onto that same cache:
-
-  base                 no gating (the frozen model)
-  mid  (ladder3q)      conflict override, gates L10-L17 on the question span
-  late (real_late_0)   direct readout, gates L20-L27 on the last 4 tokens
-
-For every cartridge the ledger reports, measured on the tensors and not assumed:
-
-  * document K/V max|delta| against the locked cache (must be exactly 0)
-  * cached-prefix logits vs a full re-prefill with the same cartridge
-  * the generated answer on the same memo
-  * the measured cartridge swap cost (detach/attach + mask build), p50/p95
-
-Then the same protocol over all 150 held-out conflict memos, so the demo number
-comes with an accuracy reading rather than one anecdote.
-
-Note on the mask window: the demo gates the *question span* (the tail after the
-last document sentence), because that is the only span a cache-locked server may
-touch.  The Part 20 evals gated the last N tokens of the whole prompt, which for
-short questions spills a few document tokens into the window; the sweep below
-therefore reports its own numbers instead of reusing 139/150.
-
-python harness/cx_cartridge.py
-"""
-
 from __future__ import annotations
 
 import copy

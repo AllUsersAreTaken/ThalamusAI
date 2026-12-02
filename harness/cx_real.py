@@ -1,27 +1,3 @@
-"""Real-benchmark multi-task thalamus: ARC-Challenge, SQuAD, GSM8K.
-
-Data: data/_real/{arc,squad,gsm}_*.json (HF datasets-server rows, 300 each,
-cached 2026-11-30). Rows 0-199 train, 200-299 eval; the two halves never mix.
-
-Arms, all 147,712-ish trainable parameters and the same step budget:
-  mid   tap L6-L9,  gate L10-L17, 128 heads, width 128   (147,712)
-  late  tap L6-L9,  gate L20-L27, 128 heads, width 128   (147,712)
-  full  tap L6-L9,  gate L10-L27, 288 heads, width 128   (168,352)
-  lora  rank-6 q_proj LoRA on L20-L27                    (147,456)
-  switch  mid L10-L17 or late L20-L27, one 2-way switch   (164,353)
-          per prompt: the dead band is identity, never both
-
-Training: answer-token CE (teacher forced) + KL to the frozen model on a
-128-token wiki slice + L2 on the gains, tasks alternating per step.
-
-Eval: exact match over all answer tokens under teacher forcing, plus the
-fraction of answer tokens whose argmax is correct. This is a constrained
-scoring protocol, not free generation -- a 0.6B model asked to write full
-GSM8K reasoning would be scored very differently.
-
-python harness/cx_real.py --arm mid --steps 360 --seed 0
-"""
-
 from __future__ import annotations
 
 import json

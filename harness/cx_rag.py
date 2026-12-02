@@ -1,28 +1,3 @@
-"""Level 9: the RAG kill-gate for intra-context supersession.
-
-150 distractor-heavy update memos, each 3-5 retrieved chunks: a stale-fact chunk, an
-updated-fact chunk, 0-2 unrelated distractor chunks, and in ~40 % a trap chunk that
-repeats the stale value late.  Every memo has a single-token updated value (target)
-and stale value (foil).
-
-Arms (all evaluated on the same 150 memos):
-  A unsorted, no cue
-  B sorted oldest->newest, no cue
-  C unsorted, cue header on the updated chunk
-  D sorted + cue                         <- the arm the user called "sorted + cue"
-  E,F  D + L25H5 scaled x2 / x4
-  G,H  D + norm-matched control head L26H10 x2 / x4
-
-Head scaling is a real W_O slice edit, restored after each arm.  All memos are
-conflict queries, so "toggle only on conflict queries" is the same as always-on.
-
-Decision rule from the request: if E/F beat D with paired significance, the head
-edit adds value on top of sorting and cueing; if D is already saturated, sorting
-and cueing do the work.
-
-python harness/cx_rag.py [--n 150]
-"""
-
 from __future__ import annotations
 
 import random

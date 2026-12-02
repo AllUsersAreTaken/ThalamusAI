@@ -1,23 +1,3 @@
-"""Part 20d: which document positions carry the repair -- stale-key suppression or updated-key promotion?
-
-Part 20c left the 10 residue items needing a document-token K/V rewrite but did not
-say which tokens.  The mask is already per position, so this is a span ablation on the
-same 150 memos and the same routers:
-
-  q        last 16 prompt tokens only (the Part 20b deployment cell)
-  q+U      + every position holding the updated value (the target token)
-  q+S      + every position holding the stale value (the foil token)
-  q+U+S    + both value tokens
-  q+D      + every other document position (all prompt tokens except the value tokens)
-  full     every prompt token
-
-If the repair is updated-key promotion, q+U should recover most of the full-gating
-accuracy on the residue.  If it is stale-key suppression, q+S should.  If neither,
-the repair is distributed over the document and neither value token is special.
-
-python harness/cx_spanq.py
-"""
-
 from __future__ import annotations
 
 import sqlite3

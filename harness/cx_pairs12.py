@@ -1,20 +1,3 @@
-"""Level 10 preflight: twelve families of length-aligned counterfactual pairs.
-
-Each family is (clean prompt, counterfactual prompt, target, foil) with equal token
-length and a single-token target/foil, except the three families whose counterfactual
-is necessarily a swap (induction, duplicate suppression, bracket syntax); those are
-labelled `swap` and their differing-position count is recorded rather than asserted.
-
-Hard guards, run before anything is written:
-  1. alignment   len(clean) == len(cf), target/foil one token each and different,
-                 minimal families differ at exactly one position
-  2. conservation |sum(DLA_heads) + sum(DLA_neurons) - metric| < 1e-4 on every family
-  3. identity    patching clean's own layer-13 residual at the answer reproduces base
-  4. floor       clean base accuracy >= 0.60 per family
-
-python harness/cx_pairs12.py [--n 40]
-"""
-
 from __future__ import annotations
 
 import itertools

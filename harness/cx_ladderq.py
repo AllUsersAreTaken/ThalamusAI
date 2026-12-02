@@ -1,26 +1,3 @@
-"""Part 20b: does query-only training close the RAG gap, or is the repair in the document?
-
-Part 20 evaluated the full-prompt `ladder3` router with a query-only mask at test
-time only: 145/150 (full gating) -> 128/150 (last 16 tokens) -> 110/150 (last 4) on
-raw held-out conflict memos.  That is a train/test mismatch by construction, so it
-bounds the price of query-only deployment but cannot say whether the missing 17 items
-are a property of the mechanism or an artefact of training with every token gated.
-
-This trains the identical router (tap L6-L9, gate L10-L17, width 128, 147,712
-parameters) for the identical 400 steps, data order and seed, with the mask ON in
-training: g = 1.0 on every document position, g(x) only on the last MASK tokens of
-each training prompt and of the wiki KL anchor.  Then it re-runs the Part 20 ledger
-with that router.
-
-  recovered ~145/150   the gap was train/test mismatch; query-only is a real adapter
-  stuck near ~128/150  the conflict repair needs document-token K/V rewrites
-
-Also reports deployment ppl: the same 15,360-token slice scored with the mask on, so
-112 of every 128 positions run at g = 1.
-
-python harness/cx_ladderq.py [--steps 400]
-"""
-
 from __future__ import annotations
 
 import random

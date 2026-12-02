@@ -1,15 +1,3 @@
-"""Level 10: the 12-family spatiotemporal connectome.
-
-Stages (each writes its own table, resumable):
-  patch   2D (layer x position) counterfactual patch map, all positions at once by
-          replicating each prompt T times (one forward per layer, not per position)
-  switch  per-family top-1 head W_O x2/x4 against a norm-matched control head
-  neuron  top-20 neuron clamp verification per family
-  matrix  cross-family head DLA profile + specialization summary
-
-python harness/cx_atlas12.py --stage patch|switch|neuron|matrix|all
-"""
-
 from __future__ import annotations
 
 import math
